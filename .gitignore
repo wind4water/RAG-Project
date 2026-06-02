@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment
+.env
+.env.local
+
+# Virtual Environment
+env/
+venv/
+.venv/
+ENV/
+
+# Checkpoints
+checkpoints/
+*.db
+*.db-shm
+*.db-wal
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+doc/
+docs/
+
+# Data files (documents and vector databases)
+data/
+app/data/
+
+# Skills
+# 通用 skill 进入版本管理；仅忽略敏感 skill
+app/skills/sensitive/
+app/skills/**/*.sensitive.json
+
+# Models
+models/
+
+# Cursor IDE
+canvases/
+
+# Logs
+*.log
+logs/
+
+# Backup files
+*.bak
+*.backup
+
+# Temporary files
+*.tmp
+.tmp/
+temp/
+
+# Test outputs
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node modules (if any)
+node_modules/

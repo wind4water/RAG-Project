@@ -1,0 +1,52 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 测试
+tests/
+.pytest_cache/
+
+# 文档（保留 data/documents 作为知识库文档）
+docs/
+scripts/
+canvases/
+checkpoints/
+
+# 构建产物
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# 日志
+*.log
+
+# 敏感文件
+.env
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 不需要打包的目录（但 data/ 需要保留）
+models/

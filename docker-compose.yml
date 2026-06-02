@@ -1,0 +1,61 @@
+services:
+  rag-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-service
+    ports:
+      - "8000:8000"
+    volumes:
+      # 数据持久化：文档、向量库、注册表
+      - ./data/documents:/app/data/documents
+      - ./data/projects:/app/data/projects
+      - ./data/vectordb:/app/data/vectordb
+      # HuggingFace 模型缓存持久化（避免每次重启下载）
+      - huggingface-cache:/root/.cache/huggingface
+    env_file:
+      - .env
+    environment:
+      # 覆盖 ES 地址为容器内服务名
+      - ES_HOSTS=http://elasticsearch:9200
+      # 确保 Chroma 路径在容器内正确
+      - CHROMA_PATH=./data/vectordb/chroma
+      # 确保文档路径在容器内正确
+      - RAG_DOCUMENTS_PATH=./data/documents,./data/projects
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  elasticsearch:
+    build:
+      context: ./docker/elasticsearch
+      dockerfile: Dockerfile
+    container_name: es-ik
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  es_data:
+    driver: local
+  huggingface-cache:
+    driver: local

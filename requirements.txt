@@ -1,0 +1,40 @@
+fastapi==0.115.0
+uvicorn==0.32.0
+langchain==0.3.7
+langchain-openai==0.2.8
+langchain-community==0.3.7
+langgraph==0.2.45
+langgraph-checkpoint==2.0.2
+langgraph-checkpoint-sqlite==2.0.1
+python-dotenv==1.0.1
+pydantic==2.9.2
+aiosqlite==0.20.0
+
+# PostgreSQL支持（可选，用于生产环境）
+psycopg[binary]==3.1.18
+asyncpg==0.29.0
+langgraph-checkpoint-postgres==2.0.2
+
+# 新增工具依赖
+duckduckgo-search==6.3.5  # 网络搜索
+beautifulsoup4==4.12.3     # 网页内容抓取
+requests==2.32.3           # HTTP请求（天气、货币、网页抓取）
+lxml==5.3.0               # HTML解析器（beautifulsoup4的依赖）
+
+# Langfuse 监控（可选）- 使用 2.x 版本
+langfuse>=2.0.0
+
+# RAG 相关依赖
+langchain-chroma>=0.1.0       # Chroma 向量存储（LangChain 官方包）
+chromadb>=0.4.22              # 向量数据库核心
+langchain-text-splitters>=0.0.1  # 文本分割
+pypdf>=3.17.0                 # PDF 文档加载
+python-docx>=1.1.0            # Word 文档加载
+unstructured>=0.11.0          # 文档加载器（Markdown等）
+elasticsearch>=8.14.0,<9.0.0  # ES 关键词召回（可选，需安装 IK 分词插件，锁定8.x版本）
+
+# 注意：使用远程 Embedding API 时，需要配置 OPENAI_API_KEY 和 OPENAI_BASE_URL
+# 支持 OpenAI 及兼容接口（智谱 AI、Azure 等）
+
+
+
